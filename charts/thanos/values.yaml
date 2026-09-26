@@ -1122,6 +1122,19 @@ compactor:
     # -- Pod restart policy of the Job (`OnFailure` or `Never`).
     restartPolicy: OnFailure
 
+  # -- Use an ephemeral volume for the Compactor working directory. `persistence.enabled` must be disabled for this setting to take effect.
+  ephemeral: null
+  # Example:
+  # ephemeral:
+  #   volumeClaimTemplate:
+  #     spec:
+  #       accessModes:
+  #       - ReadWriteOnce
+  #       resources:
+  #         requests:
+  #           storage: 10Gi
+  #       storageClassName: ephemeral-class
+
   # PersistentVolumeClaim configuration for the Compactor working directory.
   persistence:
     # -- Enable a PersistentVolumeClaim for the Compactor working directory.

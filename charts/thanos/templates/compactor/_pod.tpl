@@ -80,7 +80,12 @@ spec:
             path: objstore.yml
     {{- if not .Values.compactor.persistence.enabled }}
     - name: data
+      {{- if .Values.compactor.ephemeral }}
+      ephemeral:
+        {{- toYaml .Values.compactor.ephemeral | nindent 8 }}
+      {{- else }}
       emptyDir: {}
+      {{- end }}
     {{- end }}
     {{- if and .Values.compactor.persistence.enabled .Values.compactor.persistence.existingClaim }}
     - name: data
